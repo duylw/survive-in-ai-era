@@ -23,6 +23,9 @@
 * **Estimated AWS Budget:** `~$5` (spin up 1 EC2 `t3.small` at the end of Week 2 for v1 load testing, then stop/terminate).
 
 ### Week 1: Fast Scaffolding (20%) & Backend Reliability (80%)
+* [ ] **Day 0 Repo Hygiene (Post-`uv init`):**
+  * Update `.gitignore` to exclude `.env*` (except `.env.example`), private keys (`*.pem`, `*.key`), and Terraform files (`*.tfstate*`, `.terraform/`, `*.tfvars`), and add a `.env.example` template.
+  * Complete `pyproject.toml` (project description, core dependencies, dev dependencies like `ruff` & `pytest`, and tool configs) plus `pre-commit` hooks.
 * [ ] Use AI to scaffold the Python project structure (FastAPI async, Pydantic, Docker Compose with App + PostgreSQL + Redis) within 1–2 days.
 * [ ] Review, harden, and master the core mechanics:
   * Clearly distinguish **I/O-bound vs CPU-bound** workloads in Python (`asyncio` Event Loop vs GIL — never block the event loop when calling LLMs/DB).

@@ -24,10 +24,10 @@ What *is* still stubbornly human (and well-paid)?
 
 | Document | What's Inside |
 | :--- | :--- |
-| **[RoadMap_FastTrack.md](./RoadMap_FastTrack.md)** | The main **8-week Fast-Track plan** (Python, PostgreSQL, Redis, LLM Gateway, Tracing, Eval CI/CD, Terraform on AWS, Local K8s, Chaos Testing & ADR). |
-| **[SOLID_and_Patterns.md](./SOLID_and_Patterns.md)** | Only the **SOLID principles & 10 Patterns** that actually matter for Backend/AI Platform (and for catching bad AI-generated code). |
-| **[Git_GitHub_BestPractices.md](./Git_GitHub_BestPractices.md)** | How to use SSH, Git, PRs, and Secret Hygiene without accidentally leaking an OpenAI/AWS key or nuking `main`. |
-| **[RoadMap.md](./RoadMap.md)** | The original 4-month blueprint (archived here for reference before we hit the turbo button). |
+| **[RoadMap_FastTrack.md](./docs/RoadMap_FastTrack.md)** | The main **8-week Fast-Track plan** (Python, PostgreSQL, Redis, LLM Gateway, Tracing, Eval CI/CD, Terraform on AWS, Local K8s, Chaos Testing & ADR). |
+| **[SOLID_and_Patterns.md](./docs/SOLID_and_Patterns.md)** | Only the **SOLID principles & 10 Patterns** that actually matter for Backend/AI Platform (and for catching bad AI-generated code). |
+| **[Git_GitHub_BestPractices.md](./docs/Git_GitHub_BestPractices.md)** | How to use SSH, Git, PRs, and Secret Hygiene without accidentally leaking an OpenAI/AWS key or nuking `main`. |
+| **[RoadMap.md](./docs/RoadMap.md)** | The original 4-month blueprint (archived here for reference before we hit the turbo button). |
 
 ---
 
