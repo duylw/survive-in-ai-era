@@ -25,6 +25,8 @@ What *is* still stubbornly human (and well-paid)?
 | Document | What's Inside |
 | :--- | :--- |
 | **[RoadMap_FastTrack.md](./docs/RoadMap_FastTrack.md)** | The main **8-week Fast-Track plan** (Python, PostgreSQL, Redis, LLM Gateway, Tracing, Eval CI/CD, Terraform on AWS, Local K8s, Chaos Testing & ADR). |
+| **[STUDY_GUIDE.md](./docs/STUDY_GUIDE.md)** | Week-by-week **exact topics & curated resources** (what specifically to study and where to read it in 1.5–2h/evening). |
+| **[PROJECT_STRUCTURE.md](./docs/PROJECT_STRUCTURE.md)** | Target folder structure of the completed repo, dependency rules, and when each folder is introduced (`W1`–`W8`). |
 | **[SOLID_and_Patterns.md](./docs/SOLID_and_Patterns.md)** | Only the **SOLID principles & 10 Patterns** that actually matter for Backend/AI Platform (and for catching bad AI-generated code). |
 | **[Git_GitHub_BestPractices.md](./docs/Git_GitHub_BestPractices.md)** | How to use SSH, Git, PRs, and Secret Hygiene without accidentally leaking an OpenAI/AWS key or nuking `main`. |
 | **[RoadMap.md](./docs/RoadMap.md)** | The original 4-month blueprint (archived here for reference before we hit the turbo button). |
