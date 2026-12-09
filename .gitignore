@@ -5,9 +5,26 @@ build/
 dist/
 wheels/
 *.egg-info
+.pytest_cache/
+.ruff_cache/
 
 # Virtual environments
-.venv
+.venv/
 
-# Environment variables
+# Environment variables (keep .env.example tracked)
 .env*
+!.env.example
+
+# Secrets & Private keys
+*.pem
+*.key
+
+# Terraform state & variable overrides
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+*.tfvars.json
+
+# OS / Editor
+.DS_Store
