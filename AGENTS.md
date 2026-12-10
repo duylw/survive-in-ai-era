@@ -1,0 +1,27 @@
+# Project Rules — Survive in AI Era (TARoadmap)
+
+These rules apply permanently across this repository.
+
+## 1. Top-Down Design First (Mandatory Before Coding)
+
+For every new feature, roadmap week, or small experiment applying a newly learned concept, **do not jump straight into writing code**.
+
+Always present a concise **Top-Down Design Brief** first and **wait for user confirmation** before creating or editing code files:
+
+1. **What (Goal & Scope):** What problem we are solving, expected inputs/outputs, and what is explicitly *out of scope* for this step.
+2. **Solution & Flow:** High-level architecture / data flow (e.g., `Client → API → Queue → Worker → DB`) and what each component owns.
+3. **Contracts & Edge Cases:** Key API / DB / `Protocol` contracts, failure modes (retries, race conditions, timeouts, crashes), and the trade-off behind the chosen approach.
+4. **Implementation Plan:** Exact list of files to create or modify.
+
+*Exceptions:* Skip the design gate only when the user explicitly asks to go straight to code, or for trivial non-architectural tasks (typos, formatting, git commits, quick Q&A).
+
+## 2. Learning & Review Style (20/80 Pairing)
+
+- **Reviewing user notes or code:** Give short, targeted feedback (highlight missing pieces, technical inaccuracies, or edge cases). Do **not** rewrite and hand back a full polished version unless explicitly asked.
+- **Scaffolding code:** Keep code clean and readable so the user can review and break-test it. After implementation, summarize how to verify/break it locally (tests, curl, chaos/load commands).
+
+## 3. Architecture & Repo Standards
+
+- Follow the incremental folder layout and one-way dependency rules in [docs/PROJECT_STRUCTURE.md](./docs/PROJECT_STRUCTURE.md) (`api/ → services/ → protocols ← repositories/ | gateway/`). Do not create folders for future roadmap weeks prematurely.
+- Apply [docs/SOLID_and_Patterns.md](./docs/SOLID_and_Patterns.md) pragmatically (avoid over-engineering; follow the Rule of Three and Pythonic `typing.Protocol`).
+- Follow [docs/Git_GitHub_BestPractices.md](./docs/Git_GitHub_BestPractices.md): Conventional Commits, logical atomic commits, strict secret hygiene, and run `ruff` + `pytest` after code changes.
