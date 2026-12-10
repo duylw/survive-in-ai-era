@@ -9,9 +9,15 @@ For every new feature, roadmap week, or small experiment applying a newly learne
 Always present a concise **Top-Down Design Brief** first and **wait for user confirmation** before creating or editing code files:
 
 1. **What (Goal & Scope):** What problem we are solving, expected inputs/outputs, and what is explicitly *out of scope* for this step.
-2. **Solution & Flow:** High-level architecture / data flow (e.g., `Client → API → Queue → Worker → DB`) and what each component owns.
+2. **Solution & Flow:** High-level architecture / data flow drawn with **Mermaid diagrams** (`sequenceDiagram` or `flowchart`) and what each component owns.
 3. **Contracts & Edge Cases:** Key API / DB / `Protocol` contracts, failure modes (retries, race conditions, timeouts, crashes), and the trade-off behind the chosen approach.
 4. **Implementation Plan:** Exact list of files to create or modify.
+
+**Design Brief Writing & Storage Rules:**
+- **Keep it clear and plain-spoken:** Avoid wordy paragraphs or dense jargon. Whenever a non-obvious technical term is used (e.g., *atomic write*, *DLQ*, *eventual consistency*, *backpressure*), explain it clearly in plain words.
+- **No long parenthetical explanations in Markdown:** Keep `(...)` strictly for short tags, codes, or acronyms like `(W2)` or `(DLQ)`. For longer explanations, use nested sub-bullets instead of stuffing sentences inside parentheses.
+- **Visualize with Mermaid:** Always use Mermaid diagrams (`flowchart` / `sequenceDiagram`) instead of plain ASCII diagrams for system flows and layer relationships.
+- **Number & save milestone briefs:** Save approved weekly/milestone Design Briefs as numbered Markdown files under `docs/designs/NNN-<short-slug>.md` (e.g., `docs/designs/001-week1-async-jobs.md`). Small tweaks/bugfixes stay in chat or PR descriptions — do not create separate design files for tiny changes.
 
 *Exceptions:* Skip the design gate only when the user explicitly asks to go straight to code, or for trivial non-architectural tasks (typos, formatting, git commits, quick Q&A).
 
