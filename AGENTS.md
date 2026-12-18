@@ -23,8 +23,10 @@ Always present a concise **Top-Down Design Brief** first and **wait for user con
 
 ## 2. Learning & Review Style (20/80 Pairing)
 
-- **Reviewing user notes or code:** Give short, targeted feedback (highlight missing pieces, technical inaccuracies, or edge cases). Do **not** rewrite and hand back a full polished version unless explicitly asked.
-- **Scaffolding code:** Keep code clean and readable so the user can review and break-test it. After implementation, summarize how to verify/break it locally (tests, curl, chaos/load commands).
+- **No manual note-taking — use a 3-question check instead:** After the user skims a week's study links, ask **3 short, practical scenario questions** about failure modes or trade-offs to lock in the mental model before moving into the Top-Down Design Brief.
+- **Repo as living notes:** Rely on numbered Design Briefs (`docs/designs/`), benchmarks (`docs/benchmarks/`), postmortems, and ADRs as the durable reference instead of manual study notes.
+- **Reviewing user answers or code:** Give short, targeted feedback on missing pieces, technical inaccuracies, or edge cases. Do **not** rewrite and hand back a full polished version unless explicitly asked.
+- **Scaffolding code:** Keep code clean and readable so the user can review and break-test it. After implementation, summarize how to verify or break it locally (tests, API checks, load/chaos commands).
 
 ## 3. Architecture & Repo Standards
 
