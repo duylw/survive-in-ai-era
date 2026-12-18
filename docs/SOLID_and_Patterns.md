@@ -119,10 +119,10 @@
 
 | Phase | Core SOLID | Patterns Applied Directly | Project Location |
 | :--- | :--- | :--- | :--- |
-| **Weeks 1–2** (Backend & DB) | **SRP**, **DIP** | Repository, Idempotency, Queue-Based Load Leveling + DLQ, Cache-Aside | `api/`, `services/`, `repositories/`, `workers/` |
+| **Weeks 1–2** (Async Backend & Hardening) | **SRP**, **DIP** | Repository, Idempotency, Queue-Based Load Leveling + DLQ, Rate Limiting | `api/`, `services/`, `repositories/`, `workers/` |
 | **Week 3** (AI Gateway) | **OCP**, **LSP**, **ISP** | Adapter, Decorator, Strategy, Chain of Responsibility, Factory, Circuit Breaker + Backoff | `gateway/providers/`, `gateway/guardrails/`, `gateway/router.py` |
 | **Week 4** (Eval & CI/CD) | **OCP**, **DIP** | Strategy (Eval Scorers), Fake/Mock Injection (DIP) | `evals/scorers/`, `tests/` |
-| **Weeks 7–8** (Chaos & ADR) | All | Prove Circuit Breaker, DLQ, and Cache-Aside effectiveness with real metrics | `docs/postmortems/`, `docs/adr/` |
+| **Week 6** (AI Chaos & ADR) | All | Prove Circuit Breaker, DLQ, and Cache-Aside effectiveness with real metrics | `docs/postmortems/`, `docs/adr/` |
 
 ---
 
