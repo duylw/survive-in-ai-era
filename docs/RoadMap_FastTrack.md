@@ -29,15 +29,15 @@
 * [x] Integrate a task queue (Redis + `ARQ`): offload heavy work to background workers with **Retry with Exponential Backoff** and a **Dead Letter Queue (DLQ)**.
 
 ### Week 2: AI Endpoint Hardening, Streaming & Load Testing
-* [ ] **SSE Streaming (`StreamingResponse`):**
+* [x] **SSE Streaming (`StreamingResponse`):**
   * Add a streaming endpoint for real-time token output.
   * Measure **TTFT** (Time to First Token) and cancel upstream LLM work if the client disconnects mid-stream so tokens are not wasted.
-* [ ] **Structured JSON Logging & Request Correlation:**
+* [x] **Structured JSON Logging & Request Correlation:**
   * Standardize JSON logs with `request_id` and `job_id` injected via middleware so every log line is traceable.
-* [ ] **Redis Rate Limiting & Concurrency Guardrails:**
+* [x] **Redis Rate Limiting & Concurrency Guardrails:**
   * Implement Redis-backed Rate Limiting (Token Bucket or Sliding Window) to protect expensive AI endpoints.
   * Configure explicit timeouts (`httpx`, DB pool sizing) and concurrency limits (`asyncio.Semaphore`).
-* [ ] **Local Load Testing (`k6`):**
+* [x] **Local Load Testing (`k6`):**
   * Write a `k6` script simulating 50–100 concurrent users against the local stack, verify `429` rate-limiting behavior, push until bottlenecks appear, and document findings in `docs/benchmarks/`.
 
 ### Phase 1 Checkpoint

@@ -8,6 +8,7 @@ from uuid import UUID
 from arq import Retry
 
 from app.core.config import settings
+from app.core.logging import job_id_var
 from app.schemas.job import JobStatus
 from app.services.protocols import JobRepository
 
@@ -42,48 +43,52 @@ async def process_job(ctx: dict[str, Any], job_id_str: str) -> dict[str, Any]:
     job_try = int(ctx.get("job_try", 1))
     max_tries = int(ctx.get("max_tries", settings.arq_max_tries))
     job_id = UUID(job_id_str)
-
-    job = await repo.get_by_id(job_id)
-    if job is None:
-        logger.warning("Skipping missing job_id=%s", job_id)
-        return {"status": "missing"}
-
-    if job.status == JobStatus.COMPLETED:
-        logger.info("Idempotent skip for already completed job_id=%s", job_id)
-        return {"status": "already_completed"}
-
-    await repo.mark_processing(job_id, attempts=job_try)
+    log_token = job_id_var.set(job_id_str)
 
     try:
-        output = await _run_document_task(job.payload)
-        await repo.complete_job(job_id, output=output, model_used=settings.llm_provider)
-        return {"status": "completed", "job_id": job_id_str}
-    except Exception as exc:
-        if job_try < max_tries:
-            defer_seconds = 2**job_try
-            logger.warning(
-                "Job %s failed on try %s/%s (%s); retrying in %ss",
-                job_id,
-                job_try,
-                max_tries,
-                exc,
-                defer_seconds,
-            )
-            raise Retry(defer=defer_seconds) from exc
+        job = await repo.get_by_id(job_id)
+        if job is None:
+            logger.warning("Skipping missing job_id=%s", job_id)
+            return {"status": "missing"}
 
-        error_message = f"{type(exc).__name__}: {exc}"
-        logger.error("Job %s exhausted %s retries; moving to DLQ: %s", job_id, max_tries, exc)
-        await repo.fail_job(job_id, error_message=error_message)
+        if job.status == JobStatus.COMPLETED:
+            logger.info("Idempotent skip for already completed job_id=%s", job_id)
+            return {"status": "already_completed"}
 
-        if redis is not None:
-            dlq_entry = json.dumps(
-                {
-                    "job_id": job_id_str,
-                    "attempts": job_try,
-                    "error": error_message,
-                    "failed_at": datetime.now(UTC).isoformat(),
-                }
-            )
-            await redis.rpush(DLQ_REDIS_KEY, dlq_entry)
+        await repo.mark_processing(job_id, attempts=job_try)
 
-        return {"status": "dead_letter", "job_id": job_id_str}
+        try:
+            output = await _run_document_task(job.payload)
+            await repo.complete_job(job_id, output=output, model_used=settings.llm_provider)
+            return {"status": "completed", "job_id": job_id_str}
+        except Exception as exc:
+            if job_try < max_tries:
+                defer_seconds = 2**job_try
+                logger.warning(
+                    "Job %s failed on try %s/%s (%s); retrying in %ss",
+                    job_id,
+                    job_try,
+                    max_tries,
+                    exc,
+                    defer_seconds,
+                )
+                raise Retry(defer=defer_seconds) from exc
+
+            error_message = f"{type(exc).__name__}: {exc}"
+            logger.error("Job %s exhausted %s retries; moving to DLQ: %s", job_id, max_tries, exc)
+            await repo.fail_job(job_id, error_message=error_message)
+
+            if redis is not None:
+                dlq_entry = json.dumps(
+                    {
+                        "job_id": job_id_str,
+                        "attempts": job_try,
+                        "error": error_message,
+                        "failed_at": datetime.now(UTC).isoformat(),
+                    }
+                )
+                await redis.rpush(DLQ_REDIS_KEY, dlq_entry)
+
+            return {"status": "dead_letter", "job_id": job_id_str}
+    finally:
+        job_id_var.reset(log_token)

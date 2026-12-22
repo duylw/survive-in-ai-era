@@ -3,10 +3,12 @@ from typing import Any
 
 from app.core.config import settings
 from app.core.database import close_db_pool, create_db_pool
+from app.core.logging import configure_logging
 from app.core.redis import get_redis_settings
 from app.repositories.job_repository import PostgresJobRepository
 from app.workers.tasks import process_job
 
+configure_logging(level=settings.log_level, json_logs=settings.json_logs)
 logger = logging.getLogger(__name__)
 
 

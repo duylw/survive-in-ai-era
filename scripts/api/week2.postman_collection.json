@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "TARoadmap - Week 2 Streaming & Hardening",
+    "description": "Import into Yaak to test SSE streaming (TTFT), X-Request-ID correlation, and Redis Rate Limiting (429).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Stream Tokens (SSE + TTFT)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Request-ID",
+            "value": "yaak-stream-trace-01"
+          },
+          {
+            "key": "X-Client-ID",
+            "value": "yaak-user"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"document_text\": \"Server-Sent Events let AI endpoints stream tokens immediately so users see progress within milliseconds instead of staring at a spinner.\",\n  \"task_type\": \"summarize\",\n  \"chunk_delay_ms\": 40\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/stream",
+          "host": ["{{base_url}}"],
+          "path": ["stream"]
+        }
+      }
+    },
+    {
+      "name": "2. Slow Stream (Test Cancel Mid-Stream)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Client-ID",
+            "value": "yaak-user"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"document_text\": \"one two three four five six seven eight nine ten eleven twelve\",\n  \"task_type\": \"extract\",\n  \"chunk_delay_ms\": 500\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/stream",
+          "host": ["{{base_url}}"],
+          "path": ["stream"]
+        }
+      }
+    },
+    {
+      "name": "3. Rate Limit Header Inspection",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "w2-rl-check-1"
+          },
+          {
+            "key": "X-Client-ID",
+            "value": "rate-limit-tester"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"document_text\": \"Check X-RateLimit-Limit and X-RateLimit-Remaining headers\",\n  \"task_type\": \"classify\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/jobs",
+          "host": ["{{base_url}}"],
+          "path": ["jobs"]
+        }
+      }
+    }
+  ]
+}
