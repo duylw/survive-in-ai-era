@@ -27,13 +27,18 @@ services:
       retries: 5
 
   api:
+    image: taroadmap-app:local
     build: .
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000
     environment:
       APP_ENV: local
       LOG_LEVEL: INFO
+      JSON_LOGS: "true"
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/taroadmap
       REDIS_URL: redis://redis:6379/0
+      RATE_LIMIT_ENABLED: "true"
+      RATE_LIMIT_REQUESTS: "60"
+      RATE_LIMIT_WINDOW_SECONDS: "60"
     ports:
       - "8000:8000"
     depends_on:
@@ -44,11 +49,13 @@ services:
     stop_grace_period: 15s
 
   worker:
-    build: .
+    image: taroadmap-app:local
+    pull_policy: never
     command: arq app.workers.settings.WorkerSettings
     environment:
       APP_ENV: local
       LOG_LEVEL: INFO
+      JSON_LOGS: "true"
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/taroadmap
       REDIS_URL: redis://redis:6379/0
     depends_on:
@@ -56,6 +63,10 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      api:
+        condition: service_started
+    healthcheck:
+      disable: true
     stop_grace_period: 15s
 
 volumes:
